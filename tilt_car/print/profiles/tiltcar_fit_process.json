@@ -1,0 +1,15 @@
+{
+  "type": "process",
+  "name": "TiltCar fit-test 0.12mm",
+  "from": "User",
+  "inherits": "0.12mm High Quality @BBL X2D",
+  "wall_loops": "3",
+  "sparse_infill_density": "40%",
+  "sparse_infill_pattern": "gyroid",
+  "enable_support": "1",
+  "support_type": "tree(auto)",
+  "brim_type": "auto_brim",
+  "compatible_printers": [
+    "Bambu Lab X2D 0.4 nozzle"
+  ]
+}

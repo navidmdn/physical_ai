@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "so101-ui",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["so101_control/server.py"],
+      "port": 8101
+    }
+  ]
+}

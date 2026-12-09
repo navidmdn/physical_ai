@@ -1,0 +1,14 @@
+{
+  "type": "process",
+  "name": "TiltCar main 0.20mm",
+  "from": "User",
+  "inherits": "0.20mm Standard @BBL X2D",
+  "wall_loops": "4",
+  "sparse_infill_density": "25%",
+  "sparse_infill_pattern": "gyroid",
+  "enable_support": "0",
+  "brim_type": "auto_brim",
+  "compatible_printers": [
+    "Bambu Lab X2D 0.4 nozzle"
+  ]
+}

@@ -1,0 +1,315 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		05EDFBE19417F84002C37754 /* VideoFeed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D6E56DD9155222F76557D3A /* VideoFeed.swift */; };
+		29F9C0C08B6A8A25C48D1BA8 /* TiltController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D31F921FB3746A61ED45EA00 /* TiltController.swift */; };
+		5DDCD3C97B299CDFFF9B04BF /* DriveModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA624F8FA440DC6CF1D58FCE /* DriveModel.swift */; };
+		902BEB4221BF2DFD8355E041 /* CarLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9C095692F6DFAE62CDE27A4 /* CarLink.swift */; };
+		BAC9094D6D0EF21B940540A1 /* TiltCarApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 930EFE1A7364BD46D46BFC07 /* TiltCarApp.swift */; };
+		EC0B057C0D169B25B2583A77 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B60A0548FD920CE83DE2682A /* ContentView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		5D6E56DD9155222F76557D3A /* VideoFeed.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoFeed.swift; sourceTree = "<group>"; };
+		930EFE1A7364BD46D46BFC07 /* TiltCarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TiltCarApp.swift; sourceTree = "<group>"; };
+		B1AFE85589BFD7EF048BB137 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		B60A0548FD920CE83DE2682A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		C9C095692F6DFAE62CDE27A4 /* CarLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CarLink.swift; sourceTree = "<group>"; };
+		D31F921FB3746A61ED45EA00 /* TiltController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TiltController.swift; sourceTree = "<group>"; };
+		E9CA5E3E6F7A7629782DAD74 /* TiltCar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TiltCar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EA624F8FA440DC6CF1D58FCE /* DriveModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DriveModel.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		19BE50CD9FF8412E21867B43 = {
+			isa = PBXGroup;
+			children = (
+				37AE7A011F436D7ACE016B97 /* TiltCar */,
+				FBBC0BFEBF13E6578312D4FD /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		37AE7A011F436D7ACE016B97 /* TiltCar */ = {
+			isa = PBXGroup;
+			children = (
+				C9C095692F6DFAE62CDE27A4 /* CarLink.swift */,
+				B60A0548FD920CE83DE2682A /* ContentView.swift */,
+				EA624F8FA440DC6CF1D58FCE /* DriveModel.swift */,
+				B1AFE85589BFD7EF048BB137 /* Info.plist */,
+				930EFE1A7364BD46D46BFC07 /* TiltCarApp.swift */,
+				D31F921FB3746A61ED45EA00 /* TiltController.swift */,
+				5D6E56DD9155222F76557D3A /* VideoFeed.swift */,
+			);
+			path = TiltCar;
+			sourceTree = "<group>";
+		};
+		FBBC0BFEBF13E6578312D4FD /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E9CA5E3E6F7A7629782DAD74 /* TiltCar.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A98EF3D5C3F93EFADDC073E6 /* TiltCar */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 88DEA937D71CCFE1E612DA16 /* Build configuration list for PBXNativeTarget "TiltCar" */;
+			buildPhases = (
+				8DB06C2BD49A9DB6CC25576D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TiltCar;
+			packageProductDependencies = (
+			);
+			productName = TiltCar;
+			productReference = E9CA5E3E6F7A7629782DAD74 /* TiltCar.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		76314742FB207FB9F9B88294 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					A98EF3D5C3F93EFADDC073E6 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 30F8E87FCA1D2FB6F7470D3F /* Build configuration list for PBXProject "TiltCar" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 19BE50CD9FF8412E21867B43;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = FBBC0BFEBF13E6578312D4FD /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A98EF3D5C3F93EFADDC073E6 /* TiltCar */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8DB06C2BD49A9DB6CC25576D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				902BEB4221BF2DFD8355E041 /* CarLink.swift in Sources */,
+				EC0B057C0D169B25B2583A77 /* ContentView.swift in Sources */,
+				5DDCD3C97B299CDFFF9B04BF /* DriveModel.swift in Sources */,
+				BAC9094D6D0EF21B940540A1 /* TiltCarApp.swift in Sources */,
+				29F9C0C08B6A8A25C48D1BA8 /* TiltController.swift in Sources */,
+				05EDFBE19417F84002C37754 /* VideoFeed.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		0F158764662B615997398738 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = BL8N7DF352;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TiltCar/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tiltcar.app.k7q2;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		39E3A9E5F55D86B1A7313A68 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		620FEE6CA8B0858F77420BF9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = BL8N7DF352;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TiltCar/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tiltcar.app.k7q2;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		D9D2D30F3D3D7676CC6AD174 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		30F8E87FCA1D2FB6F7470D3F /* Build configuration list for PBXProject "TiltCar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				39E3A9E5F55D86B1A7313A68 /* Debug */,
+				D9D2D30F3D3D7676CC6AD174 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		88DEA937D71CCFE1E612DA16 /* Build configuration list for PBXNativeTarget "TiltCar" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				620FEE6CA8B0858F77420BF9 /* Debug */,
+				0F158764662B615997398738 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 76314742FB207FB9F9B88294 /* Project object */;
+}

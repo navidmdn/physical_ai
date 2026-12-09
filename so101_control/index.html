@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SO-101 Motor Control</title>
+<style>
+  :root {
+    --bg: #f6f6f4; --card: #ffffff; --text: #1c1c1a; --muted: #6b6b66; --line: #e2e2dd;
+    --accent: #2f6fdd; --ok: #1f9d55; --warn: #c27c0e; --bad: #d13b3b; --track: #e8e8e3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141413; --card: #1e1e1c; --text: #ececea; --muted: #9a9a94; --line: #2e2e2b;
+      --accent: #5b8ff0; --ok: #3cc47c; --warn: #e0a23b; --bad: #f06060; --track: #2c2c29;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    padding: 16px 20px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 18px; margin: 0; }
+  .conn { color: var(--muted); font-size: 13px; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; background: var(--bad); }
+  .dot.on { background: var(--ok); }
+  main { max-width: 1100px; margin: 0 auto; padding: 16px; }
+  .banner { padding: 10px 14px; border-radius: 8px; background: color-mix(in srgb, var(--warn) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--warn) 40%, transparent); margin-bottom: 14px; display: none; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; background: var(--card);
+    border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
+  .toolbar label { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+  .toolbar input[type=range] { width: 120px; }
+  button { font: inherit; padding: 7px 12px; border-radius: 7px; border: 1px solid var(--line);
+    background: var(--card); color: var(--text); cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  button.stop { background: var(--bad); color: #fff; border-color: var(--bad); font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .name { font-weight: 600; }
+  .id { color: var(--muted); font-size: 12px; margin-left: 6px; }
+  .switch { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; cursor: pointer; }
+  .switch input { width: 34px; height: 18px; appearance: none; background: var(--track); border-radius: 9px;
+    position: relative; cursor: pointer; transition: background .15s; margin: 0; }
+  .switch input::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px;
+    border-radius: 50%; background: #fff; transition: left .15s; }
+  .switch input:checked { background: var(--accent); }
+  .switch input:checked::after { left: 18px; }
+  .slider-wrap { position: relative; padding: 6px 0 2px; }
+  .slider-wrap input[type=range] { width: 100%; accent-color: var(--accent); }
+  .present { position: absolute; top: 0; width: 2px; height: 8px; background: var(--ok); transform: translateX(-1px); }
+  .row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+  .row input[type=number] { width: 80px; font: inherit; padding: 5px 6px; border-radius: 6px;
+    border: 1px solid var(--line); background: var(--bg); color: var(--text); }
+  .row button { padding: 5px 9px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; margin-top: 10px;
+    font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .stats b { color: var(--text); font-weight: 500; }
+  .hot { color: var(--bad) !important; }
+  .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+  @media (max-width: 480px) { main { padding: 16px; } .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>SO-101 Motor Control</h1>
+  <div class="conn"><span id="dot" class="dot"></span><span id="conn">connecting…</span></div>
+</header>
+<main>
+  <div id="banner" class="banner"></div>
+  <div class="toolbar">
+    <button class="stop" id="stop">Torque OFF (all)</button>
+    <button id="hold">Torque ON, hold pose</button>
+    <label>Speed <input type="range" id="speed" min="100" max="3000" step="50" value="800"><span id="speedv">800</span></label>
+    <label>Accel <input type="range" id="accel" min="0" max="254" step="1" value="50"><span id="accelv">50</span></label>
+    <button id="rescan">Rescan bus</button>
+  </div>
+  <div id="grid" class="grid"></div>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const cards = {};
+const dragging = new Set();
+const lastSent = {};
+
+async function cmd(body) {
+  const r = await fetch('/api/command', { method: 'POST', body: JSON.stringify(body) });
+  return r.json();
+}
+
+const deg = (p) => ((p - 2048) * 360 / 4096).toFixed(1);
+
+function makeCard(m) {
+  const el = document.createElement('div');
+  el.className = 'card';
+  el.innerHTML = `
+    <div class="card-head">
+      <div><span class="name">${m.name}</span><span class="id">ID ${m.id}</span></div>
+      <label class="switch">torque <input type="checkbox" class="tq"></label>
+    </div>
+    <div class="slider-wrap">
+      <div class="present"></div>
+      <input type="range" class="goal" min="${m.min}" max="${m.max}" step="1">
+    </div>
+    <div class="row">
+      goal <input type="number" class="num" min="${m.min}" max="${m.max}">
+      <button data-d="-50">−50</button><button data-d="-10">−10</button>
+      <button data-d="10">+10</button><button data-d="50">+50</button>
+    </div>
+    <div class="stats">
+      <div>pos <b class="s-pos">–</b></div>
+      <div>angle <b class="s-deg">–</b>°</div>
+      <div>load <b class="s-load">–</b>%</div>
+      <div>temp <b class="s-temp">–</b>°C</div>
+      <div>volt <b class="s-volt">–</b>V</div>
+      <div>range <b>${m.min}–${m.max}</b></div>
+    </div>`;
+  const slider = el.querySelector('.goal');
+  const num = el.querySelector('.num');
+  const send = (v) => {
+    v = Math.max(m.min, Math.min(m.max, Math.round(v)));
+    slider.value = v; num.value = v;
+    const now = performance.now();
+    if (now - (lastSent[m.id] || 0) < 40) return;
+    lastSent[m.id] = now;
+    cmd({ action: 'goal', id: m.id, position: v });
+  };
+  slider.addEventListener('pointerdown', () => dragging.add(m.id));
+  slider.addEventListener('input', () => send(+slider.value));
+  slider.addEventListener('change', () => { lastSent[m.id] = 0; send(+slider.value); dragging.delete(m.id); });
+  num.addEventListener('focus', () => dragging.add(m.id));
+  num.addEventListener('change', () => { lastSent[m.id] = 0; send(+num.value); });
+  num.addEventListener('blur', () => dragging.delete(m.id));
+  el.querySelectorAll('button[data-d]').forEach((b) =>
+    b.addEventListener('click', () => { dragging.add(m.id); lastSent[m.id] = 0; send(+slider.value + +b.dataset.d);
+      setTimeout(() => dragging.delete(m.id), 600); }));
+  el.querySelector('.tq').addEventListener('change', (e) => cmd({ action: 'torque', id: m.id, on: e.target.checked }));
+  cards[m.id] = { el, slider, num, m };
+  return el;
+}
+
+function render(state) {
+  const ok = state.motors.length > 0;
+  $('#dot').classList.toggle('on', ok);
+  $('#conn').textContent = ok
+    ? `${state.port} @ ${state.baud} baud · ${state.motors.length} motors`
+    : (state.port || 'no adapter');
+  $('#banner').style.display = state.error ? 'block' : 'none';
+  $('#banner').textContent = state.error || '';
+
+  const grid = $('#grid');
+  const ids = state.motors.map((m) => m.id).join(',');
+  if (grid.dataset.ids !== ids) {
+    grid.innerHTML = ''; for (const k in cards) delete cards[k];
+    grid.dataset.ids = ids;
+    if (!ok) grid.innerHTML = '<div class="empty">No motors detected.</div>';
+    state.motors.forEach((m) => grid.appendChild(makeCard(m)));
+  }
+  for (const m of state.motors) {
+    const c = cards[m.id]; if (!c) continue;
+    const s = m.status;
+    c.el.querySelector('.tq').checked = m.torque === 1;
+    c.el.style.opacity = s ? 1 : 0.5;
+    if (!s) continue;
+    c.el.querySelector('.s-pos').textContent = s.position;
+    c.el.querySelector('.s-deg').textContent = deg(s.position);
+    c.el.querySelector('.s-load').textContent = s.load;
+    const t = c.el.querySelector('.s-temp'); t.textContent = s.temperature; t.classList.toggle('hot', s.temperature >= 55);
+    c.el.querySelector('.s-volt').textContent = s.voltage.toFixed(1);
+    const frac = (s.position - m.min) / (m.max - m.min);
+    c.el.querySelector('.present').style.left = `${Math.max(0, Math.min(1, frac)) * 100}%`;
+    // When torque is off (or on first load), the goal follows the arm so you can pose it by hand.
+    if (!dragging.has(m.id) && (m.torque !== 1 || c.slider.dataset.init !== '1')) {
+      c.slider.value = s.position; c.num.value = s.position; c.slider.dataset.init = '1';
+    }
+  }
+}
+
+async function poll() {
+  try { render(await (await fetch('/api/state')).json()); }
+  catch { $('#dot').classList.remove('on'); $('#conn').textContent = 'server not reachable'; }
+  setTimeout(poll, 150);
+}
+
+$('#stop').onclick = () => cmd({ action: 'torque', on: false });
+$('#hold').onclick = () => cmd({ action: 'torque', on: true });
+$('#rescan').onclick = async () => { $('#conn').textContent = 'scanning…'; await cmd({ action: 'rescan' }); };
+for (const k of ['speed', 'accel']) {
+  const inp = $('#' + k);
+  inp.oninput = () => $('#' + k + 'v').textContent = inp.value;
+  inp.onchange = () => cmd({ action: 'motion', [k]: +inp.value });
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cmd({ action: 'torque', on: false }); });
+poll();
+</script>
+</body>
+</html>
